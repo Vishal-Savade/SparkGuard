@@ -1,0 +1,46 @@
+name: Propose a rule
+description: Suggest a new Spark review rule
+title: "[Rule] "
+labels: ["new-rule"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and cost
+      description: What goes wrong (failure mode or cost) and when does it happen?
+    validations:
+      required: true
+  - type: textarea
+    id: faulty
+    attributes:
+      label: Faulty code (synthetic, no confidential material)
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: fixed
+    attributes:
+      label: Corrected code
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Spark UI observation, query plan, benchmark, or link to Spark docs / JIRA.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Spark version(s) and language(s)
+      placeholder: "Spark 3.3+, Python and Java"
+    validations:
+      required: true
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: When is the pattern acceptable?
+    validations:
+      required: true

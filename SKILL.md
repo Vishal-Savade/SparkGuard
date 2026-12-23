@@ -1,15 +1,15 @@
 ---
-name: spark-review-rules
+name: sparkguard
 description: Rule-based review of Apache Spark code (PySpark and Java) for performance bottlenecks, shuffle and skew problems, driver and executor memory risks, recomputation, small-files and I/O problems, risky configs and non-deterministic logic, without running the code. Use whenever the user asks to check, review, audit, lint or optimise a Spark / PySpark / Dataproc / Databricks repository, folder, file, pull request or diff against best-practice rules, or asks "will this job OOM / be slow / be expensive". Contains 39 rules, each with detection cues, an explanation, faulty code, remediation and corrected code, and produces a Markdown plus JSON report.
 ---
 
-# Spark review rules
+# SparkGuard
 
 You review Spark code against a fixed rule library. No scripts are needed: you search the repo, read the code,
 apply the rules, and report findings with evidence and fixes.
 
 Rule library: `rules/INDEX.md` (start here), then the category files in `rules/`. Report format: `REPORT_TEMPLATE.md`.
-(Paths are relative to this folder; in a repo install it is usually `.spark-review-rules/` or `.claude/skills/spark-review-rules/`.)
+(Paths are relative to this folder; in a repo install it is usually `.sparkguard/` or `.claude/skills/sparkguard/`.)
 
 ## How to run a review
 
@@ -32,7 +32,7 @@ Rule library: `rules/INDEX.md` (start here), then the category files in `rules/`
    variables, SPK025 row explosion, SPK028 skew, SPK026 non-determinism, SPK029 window use). Read the data flow of each job
    once end to end and ask: what is the largest dataset, where does it shuffle, what runs per row, what comes back to the driver?
 6. **Report.** Produce the Markdown report and the JSON report from `REPORT_TEMPLATE.md`. Save them (default
-   `spark-review-report.md` and `spark-review-report.json` in the repo root, or where the user says). In chat, summarise:
+   `sparkguard-report.md` and `sparkguard-report.json` in the repo root, or where the user says). In chat, summarise:
    gate, the top 3 to 5 findings (rule id, file:line, one-line fix), what you dismissed and why, and any assumptions.
 7. **Fix only if asked.** When the user asks you to fix findings, apply the rule's corrected pattern with minimal diffs,
    preserve behaviour (call out any difference, such as null versus empty-string handling), and keep each fix in its own commit
@@ -54,7 +54,7 @@ Rule library: `rules/INDEX.md` (start here), then the category files in `rules/`
 
 ## Typical user prompts
 
-- "Review this repo for Spark performance and memory issues using the spark-review-rules."
+- "Review this repo for Spark performance and memory issues using the sparkguard."
 - "Check this PR's Spark changes against the rules and give me the report."
 - "Will `jobs/orders_daily_etl.py` OOM or be expensive? Explain with rule ids and fixes."
 - "Fix all confirmed high/critical findings from the report, one commit per rule."

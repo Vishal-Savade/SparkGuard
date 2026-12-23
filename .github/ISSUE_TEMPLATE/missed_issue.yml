@@ -1,0 +1,28 @@
+name: Report a missed issue
+description: A real Spark problem the rules did not catch
+title: "[Missed] "
+labels: ["missed-issue"]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code (synthetic or anonymised)
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong in practice
+      description: Failure, slowness, cost. Include Spark UI or plan details if you have them.
+    validations:
+      required: true
+  - type: input
+    id: closest
+    attributes:
+      label: Closest existing rule (if any)
+      placeholder: SPK010
+  - type: input
+    id: tool
+    attributes:
+      label: AI tool and model used

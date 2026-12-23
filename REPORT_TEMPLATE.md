@@ -2,7 +2,7 @@
 
 Always produce both files. Findings use the same ids in both.
 
-## 1. Markdown report (`spark-review-report.md`)
+## 1. Markdown report (`sparkguard-report.md`)
 
 ```markdown
 # Spark Review: <repo or job name>
@@ -41,11 +41,11 @@ Before / After code blocks tailored to this code.
 
 Gate rule: **FAIL** if any critical/high finding is `confirmed` or `likely`; **WARN** if any medium; else **PASS**.
 
-## 2. JSON report (`spark-review-report.json`)
+## 2. JSON report (`sparkguard-report.json`)
 
 ```json
 {
-  "tool": "spark-review-rules",
+  "tool": "sparkguard",
   "version": "1.0",
   "generated_at": "2026-12-21T10:00:00Z",
   "scope": {"type": "repo|diff|files", "base": "origin/main", "files_reviewed": 12},

@@ -2,22 +2,22 @@
 
 The rules are plain Markdown, so any tool whose AI can read files and search the repo can use them. Two steps:
 
-1. **Copy the rule library into the repo** as `.spark-review-rules/` (this folder minus `ide/` and `tests/` is enough:
+1. **Copy the rule library into the repo** as `.sparkguard/` (this folder minus `ide/` and `tests/` is enough:
    `SKILL.md`, `REPORT_TEMPLATE.md`, `rules/`). Commit it so the whole team shares it.
 2. **Add the small adapter for your tool** so the AI knows when to use it. Adapters below are thin pointers to the folder.
 
 | Tool | Adapter file | Copy it to |
 |---|---|---|
-| Claude Code / Claude.ai skills | none (the folder is a skill) | `.claude/skills/spark-review-rules/` (whole folder) |
-| Cursor | `cursor/spark-review.mdc` | `.cursor/rules/spark-review.mdc` |
-| GitHub Copilot (VS Code, JetBrains) | `copilot/spark-review.instructions.md`, `copilot/spark-review.prompt.md` | `.github/instructions/` and `.github/prompts/` |
-| Windsurf | `windsurf/spark-review.md` | `.windsurf/rules/spark-review.md` |
+| Claude Code / Claude.ai skills | none (the folder is a skill) | `.claude/skills/sparkguard/` (whole folder) |
+| Cursor | `cursor/sparkguard.mdc` | `.cursor/rules/sparkguard.mdc` |
+| GitHub Copilot (VS Code, JetBrains) | `copilot/sparkguard.instructions.md`, `copilot/sparkguard.prompt.md` | `.github/instructions/` and `.github/prompts/` |
+| Windsurf | `windsurf/sparkguard.md` | `.windsurf/rules/sparkguard.md` |
 | Codex, Aider, other agents | `AGENTS.md` (append its contents) | repo-root `AGENTS.md` |
 
 Adapter formats change between IDE versions. If one does not load, keep the instruction text and put it wherever your tool
 reads project instructions (for example the repo-wide instructions file).
 
-**Tools that accept only one instruction file or have size limits:** use `spark-review-rules.all.md` (the whole library in one file)
+**Tools that accept only one instruction file or have size limits:** use `sparkguard.all.md` (the whole library in one file)
 instead of the folder, and point your adapter at it.
 
 ## How people use it
@@ -28,7 +28,7 @@ In the IDE chat or agent mode, ask for example:
 - "Does `jobs/customer_features.py` have driver-memory or shuffle problems? Cite rule ids."
 - "Apply the fixes for all confirmed high and critical findings, one commit per rule."
 
-The AI should reply with the gate and top findings and save `spark-review-report.md` and `spark-review-report.json`.
+The AI should reply with the gate and top findings and save `sparkguard-report.md` and `sparkguard-report.json`.
 Use the JSON for dashboards, PR comments or ticket creation.
 
 ## Using it in CI (optional)

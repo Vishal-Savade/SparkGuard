@@ -1,0 +1,13 @@
+---
+description: Review Spark (PySpark/Java) code against the sparkguard library. Use when asked to check, audit, optimise or review Spark jobs, PRs or repos for performance, shuffle/skew, driver-memory, caching, I/O or config problems.
+globs: 
+alwaysApply: false
+---
+
+When the user asks to review Spark code (or "check against the Spark rules"):
+
+1. Read `.sparkguard/SKILL.md` and follow its procedure exactly.
+2. Load `.sparkguard/rules/INDEX.md`, then the category files you need from `.sparkguard/rules/`.
+3. Review the requested scope (repo, folder, files, or `git diff` vs the base branch). Judge each candidate in context; do not flag without evidence.
+4. Write `sparkguard-report.md` and `sparkguard-report.json` using `.sparkguard/REPORT_TEMPLATE.md`.
+5. Do not modify code unless the user asks you to fix findings.

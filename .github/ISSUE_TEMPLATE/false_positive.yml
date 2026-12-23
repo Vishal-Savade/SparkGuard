@@ -1,0 +1,31 @@
+name: Report a false positive
+description: The AI flagged code that was actually fine
+title: "[False positive] SPK0"
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: SPK001
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that was flagged (synthetic or anonymised)
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is fine here
+      description: Data size, upstream aggregation, config, etc.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: AI tool and model used
+      placeholder: "Cursor + <model>"

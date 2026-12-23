@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+.idea
 # reports produced while testing in this repo
 sparkguard-report.md
 sparkguard-report.json
